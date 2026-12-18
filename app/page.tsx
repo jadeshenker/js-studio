@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import AboutMe from "@/components/AboutMe/AboutMe";
 import Logs from "@/components/Logs/Logs";
+import BookLogs from "@/components/BookLogs/BookLogs";
 import DesktopIcon from "@/components/Desktop/DesktopIcon";
 import Finder from "@/components/Finder/Finder";
 import TextEdit from "@/components/TextEdit/TextEdit";
@@ -14,6 +15,7 @@ const DESKTOP_ICONS = [
   { id: "about", name: "about_me.txt", kind: "file" },
   { id: "links", name: "links", kind: "folder" },
   { id: "logs", name: "logs.txt", kind: "file" },
+  { id: "books", name: "reading.txt", kind: "file" },
 ] as const;
 type WindowId = (typeof DESKTOP_ICONS)[number]["id"] | "proof";
 
@@ -21,6 +23,7 @@ const DESKTOP_WINDOW_POSITIONS: Record<WindowId, React.CSSProperties> = {
   about: { left: "2.5rem", top: "2.5rem" },
   links: { left: "12rem", top: "9rem" },
   logs: { left: "calc(12rem + 48px)", top: "calc(9rem + 48px)" },
+  books: { left: "calc(12rem + 96px)", top: "calc(9rem + 96px)" },
   proof: { left: "6rem", top: "4rem" },
 };
 const editorSize = "w-[min(36rem,calc(100%-5rem))] h-[28rem]";
@@ -70,12 +73,15 @@ export default function Page() {
           return (
             <TextEdit
               key={id}
-              title={id === "about" ? "about_me.txt" : "logs.txt"}
+              title={DESKTOP_ICONS.find((icon) => icon.id === id)?.name ?? ""}
               className={`absolute ${editorSize} ${mobileWindowLayout}`}
+              defaultFontSize={id === "books" ? 16 : undefined}
               {...props}
             >
               {id === "about" ? (
                 <AboutMe latestRepo={latestRepo} onPlay={() => setMusicOpen(true)} onShowProof={() => bringToFront("proof")} />
+              ) : id === "books" ? (
+                <BookLogs />
               ) : (
                 <Logs activity={activity} loading={loading} />
               )}

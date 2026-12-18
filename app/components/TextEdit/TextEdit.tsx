@@ -41,6 +41,7 @@ export default function TextEdit({
   onPointerDown,
   className = "",
   style,
+  defaultFontSize = 12,
   children,
 }: {
   title: string;
@@ -48,10 +49,11 @@ export default function TextEdit({
   onPointerDown?: () => void;
   className?: string;
   style?: React.CSSProperties;
+  defaultFontSize?: (typeof SIZES)[number];
   children: React.ReactNode;
 }) {
   const [font, setFont] = useState<keyof typeof FONTS>("DM Mono");
-  const [size, setSize] = useState(12);
+  const [size, setSize] = useState<number>(defaultFontSize);
   const [spacing, setSpacing] = useState("1.0");
   const [color, setColor] = useState("#27272a");
   const [bold, setBold] = useState(false);

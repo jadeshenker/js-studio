@@ -4,7 +4,7 @@ import type { Repo } from "@/lib/links";
 const CURRENTLY = [
   { label: "living in", value: "Brooklyn" },
   { label: "working on", value: "something" },
-  { label: "reading", value: "DUNE!!!" },
+  { label: "reading", value: "IRON GOLD" },
 ];
 
 const link = "text-[#0000ee] underline";
